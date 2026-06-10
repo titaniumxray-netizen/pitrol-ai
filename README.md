@@ -27,8 +27,8 @@ An AI assistant web app built with Flask, SQLite, and OpenRouter API. Users can 
 
 ## Live Demo
 
-(Add your deployed URL here later)
+https://pitrol-ai.onrender.com
 
 ## Author
 
-Mayowa – [Your GitHub link]
+Mayowa – [[Your GitHub link]](https://github.com/titaniumxray-netizen/pitrol-ai/)
