@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Code Generator – Pitrol AI{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-green-500/5 flex items-center justify-center">
+            <i class="fas fa-code text-2xl text-green-400"></i>
+        </div>
+        <div>
+            <h1 class="text-3xl font-bold gradient-text">Code Generator</h1>
+            <p class="text-gray-400">Generate code in any language – Python, JavaScript, React, Flutter, and more</p>
+        </div>
+    </div>
+
+    <div class="glass-card rounded-2xl p-6">
+        <form id="codeGenForm" class="space-y-5">
+            <div>
+                <label class="block text-sm font-medium text-gray-200 mb-2">What do you want to build?</label>
+                <textarea id="description" rows="3" placeholder="e.g., A Python function to fetch data from an API and save to JSON" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none"></textarea>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+    <label class="block text-sm text-gray-300 mb-1">AI Provider</label>
+    <select id="provider" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-2.5">
+        <option value="openrouter">OpenRouter (recommended)</option>
+        <option value="openai">OpenAI GPT-3.5</option>
+        <option value="gemini">Google Gemini Pro</option>
+        <option value="claude">Anthropic Claude</option>
+    </select>
+</div>
+                <div>
+                    <label class="block text-sm text-gray-300 mb-1">Programming Language</label>
+                    <select id="language" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-2.5">
+                        <option>Python</option>
+                        <option>JavaScript</option>
+                        <option>TypeScript</option>
+                        <option>React (JSX)</option>
+                        <option>Flutter (Dart)</option>
+                        <option>HTML/CSS</option>
+                        <option>SQL</option>
+                        <option>Java</option>
+                        <option>C#</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-300 mb-1">Complexity</label>
+                    <select id="complexity" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-2.5">
+                        <option>Simple (snippet)</option>
+                        <option>Intermediate (function/module)</option>
+                        <option>Advanced (full component/script)</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" id="generateBtn" class="w-full md:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#00c3ff] to-[#8b5cf6] text-white font-medium hover:shadow-lg transition disabled:opacity-50">
+                <i class="fas fa-magic"></i> Generate Code
+            </button>
+        </form>
+
+        <div id="codeOutput" class="mt-8 hidden">
+            <div class="border-t border-white/10 pt-6">
+                <h3 class="text-lg font-semibold mb-3 flex justify-between items-center">
+                    <span>Generated Code</span>
+                    <button id="copyCodeBtn" class="text-sm text-[#00c3ff] hover:underline"><i class="fas fa-copy"></i> Copy</button>
+                </h3>
+                <div class="bg-[#0E111B] rounded-xl p-4 overflow-x-auto">
+                    <pre id="codeDisplay" class="text-sm text-green-300 font-mono whitespace-pre-wrap"><code>// Generated code will appear here</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('codeGenForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const generateBtn = document.getElementById('generateBtn');
+        const description = document.getElementById('description').value.trim();
+        const language = document.getElementById('language').value;
+        const complexity = document.getElementById('complexity').value;
+        const provider = document.getElementById('provider').value;
+
+        if (!description) {
+            alert('Please describe what you want to build');
+            return;
+        }
+
+        generateBtn.disabled = true;
+        generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+        try {
+            const response = await fetch('/tools/generate-code', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ description, language, complexity, provider })
+            });
+            const data = await response.json();
+            if (data.error) {
+                alert('Error: ' + data.error);
+            } else {
+                document.getElementById('codeDisplay').innerHTML = escapeHtml(data.code);
+                document.getElementById('codeOutput').classList.remove('hidden');
+            }
+        } catch (err) {
+            alert('Network error: ' + err.message);
+        } finally {
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = '<i class="fas fa-magic"></i> Generate Code';
+        }
+        
+    });
+
+   document.getElementById('copyCodeBtn').addEventListener('click', () => {
+    const codeElement = document.getElementById('codeDisplay');
+    // Get the text content (not innerHTML) to avoid HTML entities
+    const code = codeElement.innerText;
+    
+    // Modern clipboard API
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+            alert('Code copied to clipboard!');
+        }).catch(() => {
+            fallbackCopy(code);
+        });
+    } else {
+        fallbackCopy(code);
+      }
+  });
+  function fallbackCopy(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    alert('Code copied to clipboard!');
+}
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+</script>
+{% endblock %}

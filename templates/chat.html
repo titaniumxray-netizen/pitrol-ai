@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Chat with Pitrol AI{% endblock %}
+
+{% block content %}
+<div class="flex flex-col h-[calc(100vh-9rem)] md:h-[calc(100vh-7rem)]">
+    <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#00c3ff] to-[#8b5cf6] flex items-center justify-center shadow-md">
+                <i class="fas fa-comment-dots text-white text-lg"></i>
+            </div>
+            <div>
+                <h2 class="text-xl font-bold">Pitrol AI Assistant</h2>
+                <p class="text-xs text-gray-400">Online · Ready to help</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <select id="providerSelect" class="bg-[#11151F] border border-white/10 rounded-lg px-2 py-1 text-sm text-gray-200">
+                <option value="openrouter">OpenRouter (recommended)</option>
+                <option value="openai">OpenAI GPT-3.5</option>
+                <option value="gemini">Google Gemini Pro</option>
+                <option value="claude">Anthropic Claude</option>
+            </select>
+            <button id="clearChatBtn" class="text-gray-400 hover:text-red-400 transition text-sm"><i class="fas fa-trash-alt"></i> Clear</button>
+        </div>
+    </div>
+
+    <div id="chatMessages" class="flex-1 overflow-y-auto space-y-4 pr-2 pb-4 custom-scroll">
+        <!-- Chat messages will be dynamically inserted here -->     
+    </div>
+
+    <div class="mt-4 pt-3 border-t border-white/10">
+        <div class="flex items-end gap-3 bg-[#0E111B] rounded-2xl p-2 border border-white/10 focus-within:border-[#00c3ff]/50 transition">
+            <textarea id="chatInput" rows="1" placeholder="Type your message..." class="w-full bg-transparent resize-none focus:outline-none text-gray-200 text-sm py-2 px-3 max-h-32"></textarea>
+            <button id="sendChatMessageBtn" class="bg-gradient-to-r from-[#00c3ff] to-[#8b5cf6] rounded-full p-2 px-4 text-white font-medium flex items-center gap-2 hover:shadow-lg transition disabled:opacity-50">
+                <i class="fas fa-paper-plane"></i> <span class="hidden sm:inline">Send</span>
+            </button>
+        </div>
+        <p class="text-[10px] text-gray-500 mt-2 text-center">Pitrol AI may produce inaccurate info — verify when needed.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

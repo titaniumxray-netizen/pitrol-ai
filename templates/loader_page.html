@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pitrol | Splash Screen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050816;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Main splash container — fullscreen flex layout */
+        .splash-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100%;
+            background: #050816;
+            text-align: center;
+            padding: 1.5rem;
+            animation: fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+
+        /* Logo animation & responsive sizing */
+        .logo {
+            width: 120px;
+            height: auto;
+            max-width: 75%;
+            object-fit: contain;
+            animation: float 2.2s infinite ease-in-out;
+            filter: drop-shadow(0 8px 20px rgba(0, 195, 255, 0.15));
+            transition: transform 0.2s;
+        }
+
+        /* Brand title */
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFFFFF 20%, #B0C4FF 80%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 1.25rem 0 0.25rem 0;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Inspiring tagline */
+        .tagline {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #9ca3cf;
+            letter-spacing: 0.3px;
+            margin-bottom: 2rem;
+            opacity: 0.85;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Loader container — modern flexible spacing */
+        .loader {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.85rem;
+            margin-top: 1.2rem;
+        }
+
+        /* Animated bouncing dots */
+        .loader span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: bounceWave 1.2s infinite ease-in-out;
+            box-shadow: 0 0 6px currentColor;
+        }
+
+        /* Individual dot colors and delays for organic wave effect */
+        .loader span:nth-child(1) {
+            background: #00c3ff;
+            box-shadow: 0 0 8px #00c3ff80;
+            animation-delay: 0s;
+        }
+        .loader span:nth-child(2) {
+            background: #8b5cf6;
+            box-shadow: 0 0 8px #8b5cf680;
+            animation-delay: 0.15s;
+        }
+        .loader span:nth-child(3) {
+            background: #ff6b35;
+            box-shadow: 0 0 8px #ff6b3580;
+            animation-delay: 0.3s;
+        }
+
+        /* soft floating effect for logo */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* refined bounce with slight rotation/scale alternative */
+        @keyframes bounceWave {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-14px) scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        /* Elegant fade + slide entrance for entire splash */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* small responsive adjustment for mobile */
+        @media (max-width: 480px) {
+            .logo {
+                width: 90px;
+            }
+            h1 {
+                font-size: 2.4rem;
+                margin-top: 0.75rem;
+            }
+            .tagline {
+                font-size: 0.85rem;
+                margin-bottom: 1.25rem;
+            }
+            .loader span {
+                width: 10px;
+                height: 10px;
+            }
+            .loader {
+                gap: 0.7rem;
+            }
+        }
+
+        /* optional subtle ripple effect on container */
+        .splash-screen::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 10%, rgba(0,195,255,0.02) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-screen">
+        <!-- Pitrol brand logo (replace with actual asset, filename preserved) -->
+        <img src="{{url_for('static', filename='images/pitrol_app.png')}}" class="logo" alt="Pitrol logo: stylized turquoise and purple brand mark" onerror="this.style.opacity='0.7'; this.alt='Pitrol brand mark';">
+        
+        
+        <!-- inspiring tagline -->
+        <p class="tagline">Think. Create. Build.</p>
+        
+        <!-- loading animated dots: reflects pending transition to login -->
+        <div class="loader">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- smooth redirect after 2.5 seconds, ensures full splash experience -->
+    <script>
+        (function() {
+            // Ensure redirection happens only after the page is fully loaded
+            // including any assets, but splash remains interactive
+            function redirectToLogin() {
+                // use Flask-generated URL for clean navigation
+                window.location.href = "{{ url_for('index') }}";
+            }
+            
+            // Wait for everything (images, fonts, etc.) to be ready,
+            // giving a consistent splash duration.
+            if (document.readyState === 'complete') {
+                setTimeout(redirectToLogin, 2500);
+            } else {
+                window.addEventListener('load', function() {
+                    setTimeout(redirectToLogin, 2500);
+                });
+            }
+            
+            // Fallback safety: if load event never fires for some reason (very rare),
+            // still redirect after max 3.8 sec to prevent hanging.
+            // This ensures the user never gets stuck.
+            setTimeout(function() {
+                if (window.location.pathname.endsWith("splash.html") || 
+                    document.querySelector('.splash-screen') !== null) {
+                    // only redirect if still on splash page
+                    window.location.href = "{{ url_for('index') }}";
+                }
+            }, 3800);
+        })();
+    </script>
+</body>
+</html>

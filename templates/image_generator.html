@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Image Generator – Pitrol AI{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center">
+            <i class="fas fa-image text-2xl text-purple-400"></i>
+        </div>
+        <div>
+            <h1 class="text-3xl font-bold gradient-text">Image Generator</h1>
+            <p class="text-gray-400">Create stunning images with AI – DALL·E 3, Stable Diffusion, or Gemini (via OpenRouter)</p>
+        </div>
+    </div>
+
+    <div class="glass-card rounded-2xl p-6">
+        <form id="imageGenForm" class="space-y-5">
+            <div>
+                <label class="block text-sm font-medium text-gray-200 mb-2">Prompt</label>
+                <textarea id="prompt" rows="3" placeholder="e.g., A futuristic cityscape with neon lights, cyberpunk style, 4K" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none"></textarea>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <select id="model" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-2.5">
+    <option value="openai/dall-e-3">DALL·E 3</option>
+    <option value="openai/dall-e-2">DALL·E 2</option>
+    <option value="stabilityai/stable-diffusion-xl">Stable Diffusion XL</option>
+</select>
+                <div>
+                    <label class="block text-sm text-gray-300 mb-1">Size</label>
+                    <select id="size" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-2.5">
+                        <option value="1024x1024">1024x1024 (Square)</option>
+                        <option value="1792x1024">1792x1024 (Landscape)</option>
+                        <option value="1024x1792">1024x1792 (Portrait)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-300 mb-1">Quality</label>
+                    <select id="quality" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-2.5">
+                        <option value="standard">Standard</option>
+                        <option value="hd">HD</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" id="generateBtn" class="w-full md:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#00c3ff] to-[#8b5cf6] text-white font-medium hover:shadow-lg transition disabled:opacity-50">
+                <i class="fas fa-magic"></i> Generate Image
+            </button>
+        </form>
+
+        <div id="imageOutput" class="mt-8 hidden">
+            <div class="border-t border-white/10 pt-6">
+                <h3 class="text-lg font-semibold mb-3 flex justify-between items-center">
+                    <span>Generated Image</span>
+                    <button id="downloadBtn" class="text-sm text-[#00c3ff] hover:underline"><i class="fas fa-download"></i> Download</button>
+                </h3>
+                <div class="bg-[#0E111B] rounded-xl p-4 text-center">
+                    <img id="generatedImage" src="" alt="Generated image" class="max-w-full h-auto rounded-lg mx-auto">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('imageGenForm');
+    const generateBtn = document.getElementById('generateBtn');
+    const outputDiv = document.getElementById('imageOutput');
+    const imgElement = document.getElementById('generatedImage');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const prompt = document.getElementById('prompt').value.trim();
+        if (!prompt) {
+            alert('Please enter a prompt');
+            return;
+        }
+
+        generateBtn.disabled = true;
+        generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+        try {
+            const response = await fetch('/tools/generate-image', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    prompt: prompt,
+                    model: document.getElementById('model').value,
+                    size: document.getElementById('size').value,
+                    quality: document.getElementById('quality').value
+                })
+            });
+            const data = await response.json();
+            if (data.error) {
+                alert('Error: ' + data.error);
+            } else {
+                imgElement.src = data.image_url;
+                outputDiv.classList.remove('hidden');
+            }
+        } catch (err) {
+            alert('Network error: ' + err.message);
+        } finally {
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = '<i class="fas fa-magic"></i> Generate Image';
+        }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+        const url = imgElement.src;
+        if (!url || url === '') return;
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'generated_image.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    });
+</script>
+{% endblock %}

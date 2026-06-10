@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login | pitrol app</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/pitrol_app.png') }}" type="image/png">
+</head>
+<body>
+    <div class="max-w-md mx-auto mt-8 md:mt-16">
+    <div class="glass-card rounded-2xl p-8">
+        <div class="text-center mb-8">
+            <div class="logo w-16 mx-auto mb-4">
+                <img src="{{ url_for('static', filename='images/pitrol_app.png') }}" class="w-16" alt="Pitrol">
+            </div>
+            <h1 class="text-2xl font-bold gradient-text">Welcome back</h1>
+            <p class="text-gray-400 text-sm mt-1">Log in to continue your creative journey</p>
+        </div>
+
+        <form id="loginForm" class="space-y-5">
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">Email address</label>
+                <input type="email" placeholder="hello@pitrol.ai" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">Password</label>
+                <input type="password" placeholder="••••••••" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none">
+            </div>
+            <div class="flex items-center justify-between">
+                <label class="flex items-center gap-2 text-sm text-gray-400">
+                    <input type="checkbox" class="rounded bg-[#11151F] border-white/10"> Remember me
+                </label>
+                <a href="#" class="text-sm text-[#00c3ff] hover:underline">Forgot password?</a>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#00c3ff] to-[#8b5cf6] text-white font-medium hover:shadow-lg transition">
+                Log In
+            </button>
+        </form>
+
+        <div class="relative my-6">
+            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-white/10"></div></div>
+            <div class="relative flex justify-center text-xs"><span class="bg-[#0B0E17] px-3 text-gray-500">or continue with</span></div>
+        </div>
+
+        <div class="flex gap-3">
+            <button class="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-[#00c3ff] transition"><i class="fab fa-google"></i> Google</button>
+            <button class="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-[#8b5cf6] transition"><i class="fab fa-github"></i> GitHub</button>
+        </div>
+
+        <p class="text-center text-sm text-gray-400 mt-6">
+            Don't have an account? <a href="{{ url_for('signup') }}" class="text-[#00c3ff] hover:underline">Sign up</a>
+        </p>
+        <p class="text-center text-xs text-gray-500 mt-4">
+            <a href="#" class="hover:text-white">Continue as guest →</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.querySelector('input[type="email"]').value;
+        const password = document.querySelector('input[type="password"]').value;
+        const remember = document.querySelector('input[type="checkbox"]').checked;
+
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, remember })
+        });
+        const data = await response.json();
+        if (response.ok) {
+            window.location.href = data.redirect;
+        } else {
+            alert('Login failed: ' + data.error);
+        }
+    });
+</script>
+</body>
+</html>
+

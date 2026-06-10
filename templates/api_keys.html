@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}API Keys – Pitrol AI{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <h1 class="text-3xl font-bold gradient-text mb-2">API Keys</h1>
+    <p class="text-gray-400 mb-8">Securely manage your API keys for OpenAI, Google Gemini, Anthropic Claude, and OpenRouter.</p>
+
+    <div class="glass-card rounded-2xl p-6 md:p-8">
+        <form id="apiKeysForm" class="space-y-6">
+            <!-- OpenAI Key -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label class="block text-sm font-medium text-gray-200">
+                        <i class="fab fa-openai text-[#00c3ff] mr-2"></i> OpenAI API Key
+                    </label>
+                    <span class="text-xs text-gray-500">sk-...</span>
+                </div>
+                <div class="relative">
+                    <input type="password" id="openai_key" placeholder="Not set" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none pr-20">
+                    <button type="button" class="toggle-visibility absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white" data-target="openai_key">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">Paste your OpenAI key starting with <strong>sk-</strong>. It will be stored securely.</p>
+            </div>
+
+            <!-- Gemini Key -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label class="block text-sm font-medium text-gray-200">
+                        <i class="fas fa-star-of-life text-purple-400 mr-2"></i> Google Gemini API Key
+                    </label>
+                    <span class="text-xs text-gray-500">AIza...</span>
+                </div>
+                <div class="relative">
+                    <input type="password" id="gemini_key" placeholder="Not set" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none pr-20">
+                    <button type="button" class="toggle-visibility absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white" data-target="gemini_key">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">Access to Gemini Pro & Vision models.</p>
+            </div>
+
+            <!-- OpenRouter Key -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label class="block text-sm font-medium text-gray-200">
+                        <i class="fas fa-network-wired text-green-400 mr-2"></i> OpenRouter API Key
+                    </label>
+                    <span class="text-xs text-gray-500">sk-or-...</span>
+                </div>
+                <div class="relative">
+                    <input type="password" id="openrouter_key" placeholder="Not set" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none pr-20">
+                    <button type="button" class="toggle-visibility absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white" data-target="openrouter_key">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">Paste your OpenRouter key starting with <strong>sk-or-</strong>. Don’t put it in the OpenAI field.</p>
+            </div>
+
+            <!-- Claude Key -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label class="block text-sm font-medium text-gray-200">
+                        <i class="fas fa-feather-alt text-amber-400 mr-2"></i> Anthropic Claude API Key
+                    </label>
+                    <span class="text-xs text-gray-500">sk-ant-...</span>
+                </div>
+                <div class="relative">
+                    <input type="password" id="claude_key" placeholder="Not set" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none pr-20">
+                    <button type="button" class="toggle-visibility absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white" data-target="claude_key">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">For Claude 3 Opus, Sonnet, and Haiku.</p>
+            </div>
+
+            <div class="border-t border-white/10 pt-6 flex gap-4">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#00c3ff] to-[#8b5cf6] text-white font-medium hover:shadow-lg transition">
+                    <i class="fas fa-save"></i> Save Keys
+                </button>
+                <button type="button" id="testKeysBtn" class="px-6 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#00c3ff] transition">
+                    <i class="fas fa-vial"></i> Test Connection
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-8 p-4 rounded-xl bg-[#00c3ff]/5 border border-[#00c3ff]/20 text-xs text-gray-300">
+            <i class="fas fa-shield-alt text-[#00c3ff] mr-2"></i> 
+            All keys are encrypted at rest and never logged. Pitrol AI uses them only for your requests.
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle password visibility
+    document.querySelectorAll('.toggle-visibility').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                input.type = 'password';
+                btn.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        });
+    });
+
+    // Load saved keys from backend and pre-fill the actual inputs
+    async function loadSavedKeys() {
+        try {
+            const response = await fetch('/get-saved-keys');
+            const data = await response.json();
+            if (data.has_keys) {
+                // Set the actual keys into the input fields (they will be hidden by password type)
+                if (data.openai_key) document.getElementById('openai_key').value = data.openai_key;
+                if (data.gemini_key) document.getElementById('gemini_key').value = data.gemini_key;
+                if (data.claude_key) document.getElementById('claude_key').value = data.claude_key;
+                if (data.openrouter_key) document.getElementById('openrouter_key').value = data.openrouter_key;
+
+                // Optional: add a green border to indicate a key is saved
+                if (data.openai_key) document.getElementById('openai_key').classList.add('border-green-500');
+                if (data.gemini_key) document.getElementById('gemini_key').classList.add('border-green-500');
+                if (data.claude_key) document.getElementById('claude_key').classList.add('border-green-500');
+                if (data.openrouter_key) document.getElementById('openrouter_key').classList.add('border-green-500');
+            }
+        } catch (err) {
+            console.error('Failed to load keys:', err);
+        }
+    }
+
+    // Save keys to backend
+    document.getElementById('apiKeysForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const keys = {
+            openai_key: document.getElementById('openai_key').value,
+            gemini_key: document.getElementById('gemini_key').value,
+            claude_key: document.getElementById('claude_key').value,
+            openrouter_key: document.getElementById('openrouter_key').value
+        };
+        const response = await fetch('/save-keys', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(keys)
+        });
+        if (response.ok) {
+            alert('✅ API keys saved successfully!');
+            location.reload(); // reload to refresh the green borders
+        } else {
+            const error = await response.text();
+            alert('❌ Failed to save keys: ' + error);
+        }
+    });
+
+    // Load saved keys when page loads
+    loadSavedKeys();
+
+    document.getElementById('testKeysBtn').addEventListener('click', () => {
+        alert('🔌 Save your keys first, then go to Chat and select a provider.');
+    });
+</script>
+{% endblock %}

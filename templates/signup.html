@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signup pitrol app| </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/pitrol_app.png') }}" type="image/png">
+</head>
+<body>
+    <div class="max-w-md mx-auto mt-8 md:mt-16">
+    <div class="glass-card rounded-2xl p-8">
+        <div class="text-center mb-8">
+            <div class="logo w-16 mx-auto mb-4">
+                <img src="{{ url_for('static', filename='images/pitrol_app.png') }}" class="w-16" alt="Pitrol">
+            </div>
+            <h1 class="text-2xl font-bold gradient-text">Create your account</h1>
+            <p class="text-gray-400 text-sm mt-1">Join Pitrol and elevate your creative journey</p>
+        </div>
+
+        <form id="signupForm" class="space-y-4">
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">Full name</label>
+                <input type="text" placeholder="Mayowa O." class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">Email address</label>
+                <input type="email" placeholder="hello@pitrol.ai" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">Password</label>
+                <input type="password" placeholder="Create a strong password" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">Confirm password</label>
+                <input type="password" placeholder="••••••••" class="w-full bg-[#11151F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#00c3ff] outline-none">
+            </div>
+            <label class="flex items-center gap-2 text-sm text-gray-400">
+                <input type="checkbox" class="rounded bg-[#11151F] border-white/10"> I agree to the <a href="#" class="text-[#00c3ff]">Terms of Service</a> and <a href="#" class="text-[#00c3ff]">Privacy Policy</a>
+            </label>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#00c3ff] to-[#8b5cf6] text-white font-medium hover:shadow-lg transition">
+                Sign Up
+            </button>
+        </form>
+
+        <div class="relative my-6">
+            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-white/10"></div></div>
+            <div class="relative flex justify-center text-xs"><span class="bg-[#0B0E17] px-3 text-gray-500">or continue with</span></div>
+        </div>
+
+        <div class="flex gap-3">
+            <button class="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-[#00c3ff] transition"><i class="fab fa-google"></i> Google</button>
+            <button class="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-[#8b5cf6] transition"><i class="fab fa-github"></i> GitHub</button>
+        </div>
+
+        <p class="text-center text-sm text-gray-400 mt-6">
+            Already have an account? <a href="{{ url_for('login') }}" class="text-[#00c3ff] hover:underline">Log in</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const full_name = document.querySelector('input[placeholder="Mayowa O."]').value;
+        const email = document.querySelector('input[placeholder="hello@pitrol.ai"]').value;
+        const password = document.querySelector('input[placeholder="Create a strong password"]').value;
+        const confirm_password = document.querySelector('input[placeholder="••••••••"]').value;
+        const terms = document.querySelector('input[type="checkbox"]').checked;
+
+        if (!terms) {
+            alert('You must agree to the Terms of Service');
+            return;
+        }
+
+        const response = await fetch('/api/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ full_name, email, password, confirm_password })
+        });
+        const data = await response.json();
+        if (response.ok) {
+            window.location.href = data.redirect;
+        } else {
+            alert('Signup failed: ' + data.error);
+        }
+    });
+
+</script>
+
+</body>
+</html>

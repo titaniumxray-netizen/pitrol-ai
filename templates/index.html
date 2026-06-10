@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Home – Pitrol AI{% endblock %}
+
+{% block content %}
+    <!-- Mobile welcome (visible only on small screens) -->
+    <div class="md:hidden mb-6">
+        <h1 class="text-2xl font-bold">Hello, {{ name }} 🎉</h1>
+        <p class="text-gray-400 text-sm mt-1">What would you like to create today?</p>
+    </div>
+
+    <!-- AI Assistant insight card (WordPress tip) -->
+    <div class="glass-card rounded-2xl p-5 mb-8 border border-white/10 bg-gradient-to-r from-[#0E1220] to-[#101424]">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center border border-[#00c3ff]/30">
+                    <i class="fab fa-cloudflare text-[#00c3ff] text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-semibold text-white text-sm">⚡ Pitrol AI Insight</span>
+                        <span class="text-[10px] bg-[#00c3ff]/10 px-2 py-0.5 rounded-full text-[#00c3ff] border border-[#00c3ff]/20">Smart recommendation</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mt-1 max-w-2xl">To optimize WordPress performance: use caching (WP Rocket), image compression, CDN & lightweight theme. Need plugin suggestions? Ask Pitrol AI!</p>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="text-xs bg-white/5 px-3 py-1 rounded-full text-gray-300"><i class="fas fa-rocket mr-1 text-[#8b5cf6]"></i> WP Rocket</span>
+                        <span class="text-xs bg-white/5 px-3 py-1 rounded-full text-gray-300"><i class="fas fa-image mr-1 text-[#ff6b35]"></i> Smush</span>
+                        <span class="text-xs bg-white/5 px-3 py-1 rounded-full text-gray-300"><i class="fas fa-globe mr-1 text-[#00c3ff]"></i> Cloudflare CDN</span>
+                    </div>
+                </div>
+            </div>
+            <button class="ask-pitrol-btn px-4 py-1.5 rounded-full bg-[#00c3ff]/10 border border-[#00c3ff]/30 text-[#00c3ff] text-sm font-medium hover:bg-[#00c3ff]/20 transition"><i class="fas fa-message"></i> Ask Pitrol AI</button>
+        </div>
+    </div>
+
+    <!-- AI Tools grid -->
+    <div class="mb-10">
+        <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold tracking-tight"><span class="gradient-text">⚡ What would you like to create today?</span></h2>
+                <p class="text-gray-400 text-sm mt-1">Supercharge your workflow with intelligent AI assistance</p>
+            </div>
+            <a href="#" class="text-sm text-[#00c3ff] hover:underline"><i class="fas fa-arrow-right"></i> Browse all tools</a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- tool cards (identical to previous design) -->
+            <div class="glass-card rounded-xl p-5 cursor-pointer transition-all tool-card" data-tool="AI Assistant">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00c3ff]/20 to-[#00c3ff]/5 flex items-center justify-center mb-3"><i class="fas fa-robot text-2xl text-[#00c3ff]"></i></div>
+                <h3 class="font-semibold text-white text-lg">AI Assistant</h3>
+                <p class="text-gray-400 text-xs mt-1">Chat with Pitrol AI for any help</p>
+            </div>
+            <div class="glass-card rounded-xl p-5 cursor-pointer transition-all tool-card" data-tool="Image Generator">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center mb-3"><i class="fas fa-image text-2xl text-purple-400"></i></div>
+                <h3 class="font-semibold text-white text-lg">Image Generator</h3>
+                <p class="text-gray-400 text-xs mt-1">Generate stunning images with AI</p>
+            </div>
+            <div class="glass-card rounded-xl p-5 cursor-pointer transition-all tool-card" data-tool="Code Generator" onclick="window.location.href='/tools/code-generator'">
+    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-green-500/5 flex items-center justify-center mb-3"><i class="fas fa-code text-2xl text-green-400"></i></div>
+    <h3 class="font-semibold text-white text-lg">Code Generator</h3>
+    <p class="text-gray-400 text-xs mt-1">Generate code in any language</p>
+</div>
+            <div class="glass-card rounded-xl p-5 cursor-pointer transition-all tool-card" data-tool="Content Writer">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-500/5 flex items-center justify-center mb-3"><i class="fas fa-pen-fancy text-2xl text-amber-400"></i></div>
+                <h3 class="font-semibold text-white text-lg">Content Writer</h3>
+                <p class="text-gray-400 text-xs mt-1">Write blogs, articles, emails & more</p>
+            </div>
+            <div class="glass-card rounded-xl p-5 cursor-pointer transition-all tool-card" data-tool="Business Planner">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/20 to-rose-500/5 flex items-center justify-center mb-3"><i class="fas fa-chart-line text-2xl text-rose-400"></i></div>
+                <h3 class="font-semibold text-white text-lg">Business Planner</h3>
+                <p class="text-gray-400 text-xs mt-1">Generate business plans & ideas</p>
+            </div>
+            <div class="glass-card rounded-xl p-5 cursor-pointer transition-all tool-card" data-tool="Design Assistant">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/20 to-sky-500/5 flex items-center justify-center mb-3"><i class="fas fa-paintbrush text-2xl text-sky-400"></i></div>
+                <h3 class="font-semibold text-white text-lg">Design Assistant</h3>
+                <p class="text-gray-400 text-xs mt-1">Get design ideas & suggestions</p>
+            </div>
+            <div class="glass-card rounded-xl p-5 cursor-pointer transition-all tool-card" data-tool="Marketing AI">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/20 to-indigo-500/5 flex items-center justify-center mb-3"><i class="fas fa-bullhorn text-2xl text-indigo-400"></i></div>
+                <h3 class="font-semibold text-white text-lg">Marketing AI</h3>
+                <p class="text-gray-400 text-xs mt-1">Create ads, copy & campaigns</p>
+            </div>
+            <div class="glass-card rounded-xl p-5 cursor-pointer transition-all border border-dashed border-white/20" data-tool="Pitrol Pro">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#ff6b35]/20 to-[#ff6b35]/5 flex items-center justify-center mb-3"><i class="fas fa-crown text-2xl text-[#ff6b35]"></i></div>
+                <h3 class="font-semibold text-white text-lg">Pitrol Pro</h3>
+                <p class="text-gray-400 text-xs mt-1">Unlock all advanced AI features</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Powerful AI ecosystem section -->
+    <div class="mt-12 mb-10">
+        <div class="flex items-center gap-2 mb-4">
+            <i class="fas fa-microchip text-[#8b5cf6] text-xl"></i>
+            <h3 class="text-xl font-bold text-white">Powerful AI ecosystem</h3>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/5"><i class="fas fa-magic text-[#00c3ff] text-lg"></i><span class="text-sm">Real-time Image Gen</span></div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/5"><i class="fas fa-terminal text-[#8b5cf6] text-lg"></i><span class="text-sm">Multi-language Code</span></div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/5"><i class="fas fa-newspaper text-[#ff6b35] text-lg"></i><span class="text-sm">SEO Content Writer</span></div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/5"><i class="fas fa-chart-simple text-emerald-400 text-lg"></i><span class="text-sm">Business Analytics</span></div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/5"><i class="fas fa-message text-cyan-400"></i><span class="text-sm">Pitrol Chat 4.0</span></div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3 border border-white/5"><i class="fas fa-cloud-arrow-up text-blue-400"></i><span class="text-sm">API integration ready</span></div>
+        </div>
+    </div>
+
+    <!-- Chat input simulation -->
+    <div class="mt-8 rounded-2xl bg-[#0E111B] border border-white/10 p-5 md:p-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-[#1F2937] flex items-center justify-center"><i class="fab fa-rocketchat text-[#00c3ff] text-xl"></i></div>
+                <div>
+                    <p class="font-medium text-white"><i class="fas fa-headset"></i> Message Pitrol AI ...</p>
+                    <p class="text-gray-400 text-xs">Ask anything — from debugging to creative writing</p>
+                </div>
+            </div>
+            <div class="flex w-full sm:w-auto gap-2 bg-[#11151F] rounded-full p-1 pl-4 border border-white/10 focus-within:border-[#00c3ff] transition">
+                <input type="text" id="pitrolChatInput" placeholder="How can I improve my SEO ranking?" class="bg-transparent text-sm w-full sm:w-72 focus:outline-none text-gray-200">
+                <button id="sendChatBtn" class="bg-gradient-to-r from-[#00c3ff] to-[#8b5cf6] rounded-full px-4 py-2 text-white text-sm font-medium flex items-center gap-1 hover:shadow-lg transition"><i class="fas fa-paper-plane"></i> Send</button>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-4">
+            <span class="suggestion-chip text-xs bg-white/5 hover:bg-[#00c3ff]/10 rounded-full px-3 py-1 cursor-pointer transition">Generate React component</span>
+            <span class="suggestion-chip text-xs bg-white/5 hover:bg-[#8b5cf6]/10 rounded-full px-3 py-1 cursor-pointer transition">Create product mockup</span>
+            <span class="suggestion-chip text-xs bg-white/5 hover:bg-[#ff6b35]/10 rounded-full px-3 py-1 cursor-pointer transition">Marketing plan for SaaS</span>
+        </div>
+    </div>
+
+    <!-- API keys footer note -->
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400 border-t border-white/10 pt-6">
+        <div class="flex items-center gap-2"><i class="fas fa-key text-amber-400/70"></i> <span>OpenAI • Gemini • Claude keys integrated</span></div>
+        <div><i class="fas fa-shield-alt mr-1"></i> encrypted & secure</div>
+        <div>© 2025 Pitrol — Think. Create. Build.</div>
+    </div>
+{% endblock %}
