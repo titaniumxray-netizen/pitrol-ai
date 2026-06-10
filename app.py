@@ -9,7 +9,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 
 app = Flask(__name__)
-app.secret_key = 'faff10d392a981396baa1e270315a7240476ae4e73156092f82a848b7bc21ade'
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-key')
 
 # Initialize database
 init_db(app)
