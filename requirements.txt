@@ -1,0 +1,7 @@
+flask
+requests
+openai
+google-generativeai
+anthropic
+werkzeug
+gunicorn
